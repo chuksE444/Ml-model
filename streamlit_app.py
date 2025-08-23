@@ -107,7 +107,7 @@ if st.sidebar.button(" Predict Stroke Risk"):
     prediction = model.predict(input_df_encoded)
     probability = model.predict_proba(input_df_encoded)[0][1]
 
-    risk = "High Risk of Stroke" if prediction[0] == 1 else "✅ Low Risk of Stroke"
+    risk = "High Risk of Stroke" if prediction[0] == 1 else "Low Risk of Stroke"
 
     st.markdown(
         f"<div style='background-color:#f0f8ff;padding:15px;border-radius:10px;'>"
@@ -116,3 +116,12 @@ if st.sidebar.button(" Predict Stroke Risk"):
         f"</div>",
         unsafe_allow_html=True,
     )
+
+
+ # ------------------------
+    # Display Image based on Prediction
+    # ------------------------
+    if prediction[0] == 1:
+        st.image("high_risk.png", caption=" High Risk of Stroke", use_column_width=True)
+    else:
+        st.image("low_risk.png", caption=" Low Risk of Stroke", use_column_width=True)
